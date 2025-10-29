@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Documentation API SpotQingVideo</title>
+    
+    <!-- CSS de Prism.js (Thème par défaut - clair) -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" rel="stylesheet" />
+    <!-- Si vous préférez un thème sombre comme Okaidia : -->
+    <!-- <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-okaidia.min.css" rel="stylesheet" /> -->
+
+    <style>
+        /* Variables CSS */
+        :root {
+            --font-family-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+            --font-family-mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, Courier, monospace;
+            
+            --text-color: #212529;
+            --heading-color: #000000;
+            --link-color: #0056b3;
+            --link-hover-color: #003d80;
+            
+            --background-color: #ffffff;
+            --secondary-background-color: #f8f9fa;
+            
+            --border-color: #dee2e6;
+            --light-border-color: #e9ecef;
+            
+            --code-inline-background: #f8f9fa;
+            --code-inline-text: #c7254e;
+
+            /* Fond pour les blocs de code avec Prism.js thème clair */
+            --prism-background: #f5f2f0; 
+            /* Si vous utilisez un thème sombre comme Okaidia, ajustez ceci : */
+            /* --prism-background: #272822; */
+        }
+
+        /* Réinitialisation et styles globaux */
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-family-sans);
+            line-height: 1.75;
+            margin: 0;
+            padding: 0;
+            background-color: var(--background-color);
+            color: var(--text-color);
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 30px 20px 50px;
+            flex-grow: 1;
+        }
+
+        .api-doc-header {
+            background-color: #c7254e;
+            color: --code-inline-background;
+            padding: 2.5rem 0;
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .api-doc-header h1 {
+            margin: 0;
+            color: white;
+            font-size: 2.4rem;
+            font-weight: 500;
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            color: var(--heading-color);
+            margin-top: 2.5em;
+            margin-bottom: 1em;
+            line-height: 1.3;
+            font-weight: 600;
+        }
+
+        .container > h1:first-of-type,
+        .container > h2:first-of-type {
+            margin-top: 1em;
+        }
+
+        h1 { font-size: 2rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.6em; }
+        h2 { font-size: 1.6rem; border-bottom: 1px solid var(--light-border-color); padding-bottom: 0.5em; }
+        h3 { font-size: 1.3rem; font-weight: 600; color: var(--text-color); margin-top: 2em;}
+        h4 { font-size: 1.1rem; color: #495057; font-weight: 500; margin-top: 1.8em; }
+
+        p {
+            margin-bottom: 1.25em;
+        }
+
+        ul, ol {
+            padding-left: 25px;
+            margin-bottom: 1.25em;
+        }
+        li {
+            margin-bottom: 0.6em;
+        }
+
+        a {
+            color: var(--link-color);
+            text-decoration: none;
+            font-weight: 500;
+        }
+        a:hover, a:focus {
+            color: var(--link-hover-color);
+            text-decoration: underline;
+        }
+
+        hr {
+            border: 0;
+            height: 1px;
+            background-color: var(--border-color);
+            margin: 3em 0;
+        }
+
+        pre[class*="language-"] {
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 1.2em !important;
+            margin-top: 0.5em;
+            margin-bottom: 1.8em;
+            overflow-x: auto;
+            font-size: 0.875em;
+            line-height: 1.6;
+            background: var(--prism-background);
+            white-space: pre; /* Important pour préserver les retours à la ligne et espaces */
+        }
+        pre[class*="language-"] code[class*="language-"] {
+             font-family: var(--font-family-mono) !important;
+             text-shadow: none !important;
+             white-space: inherit; /* Hérite de la balise <pre> parente */
+             /* Les couleurs du texte sont gérées par le thème Prism.js */
+        }
+
+        :not(pre) > code {
+            font-family: var(--font-family-mono);
+            background-color: var(--code-inline-background);
+            color: var(--code-inline-text);
+            padding: 0.2em 0.5em;
+            border-radius: 4px;
+            font-size: 0.875em;
+            border: 1px solid var(--light-border-color);
+        }
+        
+        .table-responsive {
+            display: block;
+            width: 100%;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            margin-bottom: 2em;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+        }
+        .table-responsive table {
+            width: 100%;
+            min-width: 600px;
+            border-collapse: collapse;
+            margin-bottom: 0;
+            border: none;
+            border-radius: 0; 
+        }
+
+        th, td {
+            padding: 0.8em 1em;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        th {
+            background-color: var(--secondary-background-color);
+            font-weight: 600;
+            color: var(--heading-color);
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        @media (max-width: 768px) {
+            .api-doc-header h1 { font-size: 1.8rem; }
+            h1 { font-size: 1.6rem; }
+            h2 { font-size: 1.35rem; }
+            h3 { font-size: 1.1rem; }
+            .container { padding: 20px 15px 40px; }
+            body { line-height: 1.65; }
+        }
+
+        .api-doc-footer {
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: auto;
+            font-size: 0.9em;
+            color: #6c757d;
+            border-top: 1px solid var(--border-color);
+            background-color: var(--secondary-background-color);
+        }
+    </style>
+</head>
+<body>
+    <header class="api-doc-header">
+        <h1>Documentation API SpotQingVideo</h1>
+    </header>
+
+    <main class="container">
+        {{ content | safe }}
+    </main>
+
+    <footer class="api-doc-footer">
+        <p>© <span id="currentYear"></span> - SpotQingVideo API. Tous droits réservés.</p>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-core.min.js" integrity="sha512-9khQRAUBZFufSDmN7FdwvdQ4GZagMOgoNoPvP6IVXInd7NqnwY8F15Yig3K9HlRzG8XqB9Ecbg7Q33sfMvrTLw==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js" integrity="sha512-SROmp2XW0wIURAjJ0L3sJaK3XrH8qwP3KVxR/EIz5KnoB5D8Dsd9fM9hPsgCfuQVaSAhIeTUHN5W3KPa80M85Q==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    
+    <script>
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+        document.addEventListener('DOMContentLoaded', function() {
+            // Envelopper les tables pour le responsive
+            const tables = document.querySelectorAll('.container table');
+            tables.forEach(table => {
+                if (table.parentElement && !table.parentElement.classList.contains('table-responsive')) {
+                    const wrapper = document.createElement('div');
+                    wrapper.className = 'table-responsive';
+                    table.parentNode.insertBefore(wrapper, table);
+                    wrapper.appendChild(table);
+                }
+            });
+
+            // Reformater et colorer les blocs de code JSON
+            const jsonCodeBlocks = document.querySelectorAll('pre code.language-json, pre code.lang-json'); 
+            
+            jsonCodeBlocks.forEach(block => {
+                try {
+                    let rawJsonText = block.textContent || block.innerText || "";
+                    // Si le JSON est déjà formaté avec des retours à la ligne dans le Markdown,
+                    // le parser et le re-stringify n'est pas toujours nécessaire sauf pour forcer une indentation.
+                    // Si le JSON arrive en une seule ligne, alors c'est indispensable.
+
+                    // Tentative de parsing pour valider et reformater
+                    const jsonObject = JSON.parse(rawJsonText);
+                    const formattedJson = JSON.stringify(jsonObject, null, 2); // Indentation de 2 espaces
+                    
+                    block.textContent = formattedJson; // Remplacer par le JSON formaté
+                    
+                } catch (e) {
+                    // Si le parsing échoue (JSON invalide ou déjà du code non-JSON avec la classe json),
+                    // laisser le contenu tel quel pour que Prism essaie de le colorer au mieux.
+                    // On peut logger l'erreur pour le débogage.
+                    console.warn("N'a pas pu parser ou reformater un bloc JSON. Contenu original conservé. Erreur:", e, "\nContenu:", block.textContent.substring(0,100) + "...");
+                }
+            });
+
+            // Relancer la coloration de Prism après manipulation du DOM
+            if (window.Prism) {
+                // Cibler spécifiquement les éléments modifiés ou toute la section de contenu.
+                // Prism.highlightAll() peut être un peu lourd si la page est grande.
+                // Si les blocs de code sont dans le '.container', on peut faire :
+                Prism.highlightAllUnder(document.querySelector('.container'));
+                // Ou si vous n'avez que les jsonCodeBlocks à recolorer :
+                // jsonCodeBlocks.forEach(block => Prism.highlightElement(block));
+            }
+        });
+    </script>
+</body>
+</html>
